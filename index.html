@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="tr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YKS 2027 Sayısal — Çalışma programı</title>
+<meta name="theme-color" content="#120c02">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236e4c0d'/%3E%3Ctext x='32' y='40' font-family='monospace' font-size='20' font-weight='700' fill='%23ffe169' text-anchor='middle'%3EYKS%3C/text%3E%3C/svg%3E">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="altmenu.css">
+<script>
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('studio-theme'); } catch (e) {}
+    if (!t) t = window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
+</head>
+<body>
+<button class="skip" type="button" onclick="document.getElementById('main').focus()">İçeriğe geç</button>
+<div class="bg" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div>
+
+<div class="shell">
+  <div class="col">
+    <header class="topbar glass">
+      <div class="lead-in">
+      <a class="brand" href="#bugun" data-brand aria-label="Bugün sayfasına git"></a>
+      <div class="crumb" id="crumb"></div>
+      </div>
+      <div class="tools">
+        <div class="prog" id="status"></div>
+        <button class="search-btn" id="search-btn" aria-haspopup="dialog"><span data-ic="search"></span><span>Konu, ders veya sayfa ara…</span><span class="kbd">/</span></button>
+        <button class="icon-btn" id="theme-btn" aria-label="Temayı değiştir"></button>
+      </div>
+    </header>
+
+    <div class="content">
+      <main class="main glass" id="main" tabindex="-1"></main>
+      <aside class="rail" id="rail" aria-label="Özet"></aside>
+    </div>
+  </div>
+</div>
+
+<div class="dock">
+  <nav class="dnav" id="nav-main" aria-label="Ana menü">
+    <svg class="dnav-bg" aria-hidden="true"><path id="nav-path"/></svg>
+    <div class="dnav-items" id="nav-items"></div>
+    <div class="dnav-ball" id="nav-ball" aria-hidden="true"></div>
+  </nav>
+</div>
+
+<div class="palette" id="palette" hidden role="dialog" aria-modal="true" aria-label="Arama">
+  <div class="pbox glass">
+    <div class="pin"><span data-ic="search"></span><input id="pinput" type="text" placeholder="Ne arıyorsun?" aria-label="Ara" autocomplete="off" role="combobox" aria-controls="plist" aria-expanded="true"><span class="kbd">esc</span></div>
+    <ul class="plist" id="plist" role="listbox"></ul>
+    <div class="pfoot"><span><span class="kbd">↑↓</span> gezin</span><span><span class="kbd">↵</span> aç</span><span><span class="kbd">esc</span> kapat</span></div>
+  </div>
+</div>
+
+<input type="file" id="importfile" accept="application/json,.json" hidden>
+
+<script src="konular.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+/* ───────── Alt menü: kayan oyuk + zıplayan yuvarlak (hareketi app.js yürütür) ───────── */
+:root { --nav-h: 64px; --nav-gap: 16px; --nav-space: 118px; }
+
+.dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; padding: 0 16px var(--nav-gap); display: flex; justify-content: center; pointer-events: none; transition: transform .3s ease, opacity .2s; }
+/* İçerik çubuğun arkasında yumuşakça kaybolsun */
+.dock::before { content: ""; position: absolute; inset: -34px 0 0; background: linear-gradient(to top, var(--bg) 22%, transparent); opacity: .88; }
+.dnav { position: relative; width: 100%; max-width: 640px; height: var(--nav-h); pointer-events: auto; }
+.dnav-bg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 12px 22px rgba(0,0,0,.38)); }
+.dnav-bg path { fill: #6e4c0d; stroke: rgba(255,225,105,.34); stroke-width: 1; }
+[data-theme="light"] .dnav-bg { filter: drop-shadow(0 10px 18px rgba(110,76,13,.3)); }
+
+.dnav-ball { position: absolute; left: 0; top: 0; width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 50%; background: radial-gradient(circle at 35% 28%, #fff3b8, var(--gold) 62%); color: #120c02; display: grid; place-items: center; pointer-events: none; will-change: transform; box-shadow: 0 6px 18px rgba(255,225,105,.32); }
+[data-theme="light"] .dnav-ball { box-shadow: 0 6px 16px rgba(110,76,13,.3); }
+.dnav-ball svg { grid-area: 1 / 1; animation: ball-in .42s cubic-bezier(.3,1.5,.5,1) both; }
+.dnav-ball svg.out { animation: ball-out .16s ease-in both; }
+@keyframes ball-in { from { opacity: 0; transform: translateY(16px) scale(.4) rotate(-25deg); } }
+@keyframes ball-out { to { opacity: 0; transform: translateY(-12px) scale(.5); } }
+
+.dnav-items { position: absolute; inset: 0; display: flex; padding: 0 44px; }
+.dnav-items a { position: relative; flex: 1; min-width: 0; display: grid; place-items: center; color: #fefae0; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.dnav-items a:hover { color: var(--gold); }
+.dnav-items a:focus-visible { outline-offset: -6px; border-radius: 18px; }
+.dnav-items .i { display: grid; will-change: transform, opacity; }
+.dnav-items .i svg { transition: transform .18s ease; }
+.dnav-items a:hover .i svg { transform: translateY(-2px); }
+.dnav-items a:active .i svg { transform: scale(.82); }
+.dnav-items .l { position: absolute; left: 50%; bottom: 7px; transform: translate(-50%, 8px); opacity: 0; font-size: 11px; font-weight: 700; color: var(--gold); white-space: nowrap; transition: opacity .15s, transform .15s; }
+.dnav-items a[aria-current="page"] .l { opacity: 1; transform: translate(-50%, 0); transition: opacity .25s .2s, transform .35s .2s cubic-bezier(.3,1.5,.5,1); }
+
+/* Ekran klavyesi açıkken yazılan alanı kapatmasın */
+.typing .dock { transform: translateY(140%); opacity: 0; }
+
+/* Eski kenar çubuğundaki marka ve ilerleme üst barda */
+.topbar .brand { padding: 0; }
+.lead-in { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.prog { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--muted); white-space: nowrap; }
+.prog .bar { width: 90px; }
+
+/* İçeriğin sonu çubuğun altında kalmasın */
+.main { padding-bottom: var(--nav-space); }
+.rail { padding-bottom: calc(var(--nav-space) - 16px); }
+.snack { bottom: 116px; }
+@media (max-width: 1100px) { .prog { display: none; } }
+@media (max-width: 960px) {
+  .shell { padding-bottom: var(--nav-space); }
+  .main { padding-bottom: 28px; }
+  .rail { padding-bottom: 0; }
+}
+@media (max-width: 560px) { .dnav-items { padding: 0 20px; } .dnav-items .l { font-size: 10px; } }
+
+/* Açık tema: krem-beyaz çubuk, kahve yuvarlak */
+[data-theme="light"] .dnav-bg { filter: drop-shadow(0 10px 22px rgba(110,76,13,.22)); }
+[data-theme="light"] .dnav-bg path { fill: #fffef8; stroke: rgba(110,76,13,.16); }
+[data-theme="light"] .dnav-ball { background: radial-gradient(circle at 35% 28%, #94691a, #6e4c0d 65%); color: #ffe169; box-shadow: 0 6px 16px rgba(110,76,13,.35); }
+[data-theme="light"] .dnav-items a { color: rgba(110,76,13,.78); }
+[data-theme="light"] .dnav-items a:hover, [data-theme="light"] .dnav-items .l { color: #6e4c0d; }
