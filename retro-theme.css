@@ -1,0 +1,596 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   YKS 2027 SAYISAL — RETRO PİKSEL TAKİP CİHAZI TEMASI
+   (Turkuaz kasa · Lacivert blueprint grid · Kırmızı/Turuncu/Mint piksel)
+   index.html içinde <link rel="stylesheet" href="altmenu.css"> satırının
+   hemen altına şunu ekle:
+   <link rel="stylesheet" href="retro-theme.css">
+   ═══════════════════════════════════════════════════════════════════════ */
+
+:root,
+html[data-theme="dark"] {
+  --shell: #21b8d4;          /* Dış turkuaz cihaz kasası */
+  --shell-dark: #138da8;
+  --screen: #0a1b38;         /* Ana lacivert radar/blueprint ekranı */
+  --screen-2: #0f2952;       /* Panel / kart yüzeyi */
+  --screen-3: #16376b;
+  --ink: #0a0d14;            /* Kalın çizgi roman / piksel kenarlığı */
+  --text: #eefaff;
+  --muted: #8ecae6;
+  --grid: rgba(56, 189, 248, 0.16);
+  --grid-strong: rgba(56, 189, 248, 0.34);
+
+  /* Videodaki vurgu ve buton renkleri */
+  --red: #e63928;
+  --red-hi: #ff5947;
+  --amber: #ff9f2e;
+  --yellow: #ffd166;
+  --mint: #7ef29a;
+  --sky: #7ee8fa;
+  --cream: #f7f1dd;
+
+  /* Mevcut app değişkenleriyle tam uyum */
+  --gold: var(--amber);
+  --bg: var(--screen);
+  --line: rgba(56, 189, 248, 0.28);
+  --active-bg: rgba(230, 57, 40, 0.18);
+  --active-b: var(--red);
+  --shadow-hard: 4px 4px 0 var(--ink);
+  --shadow-sm: 2px 2px 0 var(--ink);
+  --bw: 2.5px;
+  --r-lg: 14px;
+  --r-md: 10px;
+  --r-sm: 7px;
+  --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+html[data-theme="light"] {
+  --shell: #21b8d4;
+  --shell-dark: #138da8;
+  --screen: #f4eed7;
+  --screen-2: #fffaf0;
+  --screen-3: #e8f6fa;
+  --ink: #0a0d14;
+  --text: #0b1628;
+  --muted: #355070;
+  --grid: rgba(19, 141, 168, 0.12);
+  --grid-strong: rgba(19, 141, 168, 0.26);
+  --line: rgba(10, 13, 20, 0.18);
+  --active-bg: rgba(230, 57, 40, 0.12);
+  --active-b: var(--red);
+}
+
+/* ─── Zemin: Koyu siyah çevre + ince piksel nokta/tarama dokusu ─── */
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  font-family: var(--mono) !important;
+  color: var(--text) !important;
+  background-color: #05070c !important;
+  background-image:
+    radial-gradient(rgba(33, 184, 212, 0.12) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(10, 27, 56, 0.55) 0%, #05070c 100%) !important;
+  background-size: 16px 16px, 100% 100% !important;
+}
+
+.bg, .bg span {
+  display: none !important;
+}
+
+/* ─── Dış Turkuaz Cihaz Kasası (.shell / .col) ─── */
+.shell {
+  padding: 14px 12px 104px !important;
+}
+
+.col {
+  max-width: 1320px !important;
+  margin: 0 auto !important;
+  background: var(--shell) !important;
+  border: 3px solid var(--ink) !important;
+  border-radius: 18px !important;
+  padding: 12px !important;
+  box-shadow: 6px 6px 0 var(--ink), inset 0 2px 0 rgba(255, 255, 255, 0.35) !important;
+}
+
+/* ─── Cam efektini kaldır, kalın kenarlı retro blueprint panele çevir ─── */
+.glass {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background-color: var(--screen) !important;
+  border: var(--bw) solid var(--ink) !important;
+  border-radius: var(--r-lg) !important;
+  box-shadow: var(--shadow-hard) !important;
+}
+
+/* ─── Üst Bar (HUD) ─── */
+.topbar {
+  background: var(--screen-2) !important;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(126, 232, 250, 0.22) 0 1px,
+      transparent 1px 12px
+    ) !important;
+  background-size: 100% 7px !important;
+  background-position: top left !important;
+  background-repeat: no-repeat !important;
+  padding: 10px 14px !important;
+  border-radius: var(--r-md) !important;
+  margin-bottom: 12px !important;
+}
+
+.brand .tile,
+.tile {
+  background: var(--red) !important;
+  color: #fff !important;
+  border: var(--bw) solid var(--ink) !important;
+  border-radius: 8px !important;
+  box-shadow: var(--shadow-sm) !important;
+  font-family: var(--mono) !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.04em !important;
+}
+
+.tile.xl {
+  background: var(--amber) !important;
+  color: var(--ink) !important;
+}
+
+.crumb {
+  font-family: var(--mono) !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  font-size: 12px !important;
+  color: var(--muted) !important;
+}
+.crumb b {
+  color: var(--cream) !important;
+}
+
+html[data-theme="light"] .crumb b {
+  color: var(--ink) !important;
+}
+
+/* Arama ve Tema butonları */
+.search-btn,
+.icon-btn {
+  background: var(--cream) !important;
+  color: var(--ink) !important;
+  border: var(--bw) solid var(--ink) !important;
+  border-radius: 8px !important;
+  box-shadow: var(--shadow-sm) !important;
+  font-family: var(--mono) !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  font-size: 12px !important;
+}
+
+.search-btn:hover,
+.icon-btn:hover {
+  background: var(--yellow) !important;
+  transform: translate(-1px, -1px) !important;
+  box-shadow: 3px 3px 0 var(--ink) !important;
+}
+
+.kbd {
+  background: var(--sky) !important;
+  color: var(--ink) !important;
+  border: 1.5px solid var(--ink) !important;
+  border-radius: 4px !important;
+  font-family: var(--mono) !important;
+  font-weight: 800 !important;
+}
+
+/* ─── Ana Blueprint / Radar Ekranı (.main) ─── */
+.main {
+  background-color: var(--screen) !important;
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px),
+    linear-gradient(var(--grid-strong) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-strong) 1px, transparent 1px) !important;
+  background-size: 20px 20px, 20px 20px, 100px 100px, 100px 100px !important;
+  padding: 22px 24px !important;
+  position: relative !important;
+}
+
+/* Başlık ve Vurgular */
+.eyebrow {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  background: var(--amber) !important;
+  color: var(--ink) !important;
+  border: 2px solid var(--ink) !important;
+  border-radius: 6px !important;
+  padding: 4px 10px !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.08em !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+
+.eyebrow .dot {
+  width: 8px !important;
+  height: 8px !important;
+  background: var(--red) !important;
+  border: 1.5px solid var(--ink) !important;
+  border-radius: 2px !important;
+}
+
+.hero,
+.page {
+  font-family: var(--mono) !important;
+  font-weight: 900 !important;
+  text-transform: uppercase !important;
+  letter-spacing: -0.02em !important;
+  margin-top: 12px !important;
+}
+
+.hero .hl {
+  color: var(--amber) !important;
+  text-shadow: 3px 3px 0 var(--ink) !important;
+}
+
+html[data-theme="light"] .hero .hl {
+  color: var(--red) !important;
+  text-shadow: none !important;
+}
+
+.sec {
+  text-transform: uppercase !important;
+  letter-spacing: 0.06em !important;
+  font-size: 14px !important;
+}
+
+/* ─── Geri sayım kutuları ─── */
+.countdown > div,
+.stat {
+  background: var(--screen-2) !important;
+  border: var(--bw) solid var(--ink) !important;
+  border-radius: var(--r-md) !important;
+  box-shadow: var(--shadow-sm) !important;
+  padding: 12px 14px !important;
+}
+
+.countdown b,
+.stat b {
+  color: var(--sky) !important;
+  font-family: var(--mono) !important;
+  font-weight: 900 !important;
+}
+
+html[data-theme="light"] .countdown b,
+html[data-theme="light"] .stat b {
+  color: var(--red) !important;
+}
+
+/* ─── Paneller, Kartlar, Sağ Ray ─── */
+.panel,
+.rail .card {
+  background: var(--screen-2) !important;
+  border: var(--bw) solid var(--ink) !important;
+  border-radius: var(--r-md) !important;
+  box-shadow: var(--shadow-hard) !important;
+}
+
+.panel h3 {
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  font-size: 12px !important;
+  color: var(--yellow) !important;
+  border-bottom: 2px dashed var(--line) !important;
+  padding-bottom: 8px !important;
+}
+
+html[data-theme="light"] .panel h3 {
+  color: var(--red) !important;
+}
+
+/* Sağ raydaki "Sıradaki blok" öne çıkan kartı — Turuncu uyarı kartı */
+.feat {
+  background: var(--amber) !important;
+  color: var(--ink) !important;
+  border: 3px solid var(--ink) !important;
+  border-radius: var(--r-md) !important;
+  box-shadow: var(--shadow-hard) !important;
+}
+
+.feat .kicker {
+  background: var(--red) !important;
+  color: #fff !important;
+  border: 2px solid var(--ink) !important;
+  border-radius: 4px !important;
+  padding: 2px 8px !important;
+  font-weight: 800 !important;
+  text-transform: uppercase !important;
+  font-size: 11px !important;
+}
+
+.feat h3, .feat p {
+  color: var(--ink) !important;
+}
+
+.badge {
+  background: var(--red) !important;
+  color: #fff !important;
+  border: 2px solid var(--ink) !important;
+  border-radius: 6px !important;
+  font-weight: 800 !important;
+  text-transform: uppercase !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+
+/* ─── Ders Blokları (.block) — Sol tarafı kırmızı sekme çizgili ─── */
+.block {
+  background: var(--screen-2) !important;
+  border: var(--bw) solid var(--ink) !important;
+  border-left: 7px solid var(--red) !important;
+  border-radius: var(--r-md) !important;
+  box-shadow: var(--shadow-sm) !important;
+  transition: transform 0.08s ease !important;
+}
+
+.block:hover {
+  transform: translate(-1px, -1px) !important;
+  box-shadow: 4px 4px 0 var(--ink) !important;
+}
+
+.block.done {
+  border-left-color: var(--mint) !important;
+  opacity: 0.78 !important;
+}
+
+.check {
+  background: var(--cream) !important;
+  border: var(--bw) solid var(--ink) !important;
+  border-radius: 6px !important;
+  color: var(--ink) !important;
+  box-shadow: 2px 2px 0 var(--ink) !important;
+}
+
+.block.done .check {
+  background: var(--mint) !important;
+}
+
+.subj {
+  background: var(--sky) !important;
+  color: var(--ink) !important;
+  border: 1.5px solid var(--ink) !important;
+  border-radius: 4px !important;
+  font-weight: 800 !important;
+  text-transform: uppercase !important;
+  font-size: 10px !important;
+  padding: 1px 6px !important;
+}
+
+/* ─── Uyarı Notu (.note) — "NEW SIGHTING" banner tarzı ─── */
+.note {
+  background: var(--amber) !important;
+  color: var(--ink) !important;
+  border: 3px solid var(--ink) !important;
+  border-radius: var(--r-md) !important;
+  box-shadow: var(--shadow-hard) !important;
+}
+.note .muted {
+  color: #2b1d07 !important;
+}
+
+/* ─── Retro Hap Butonlar (.btn / .chip / .tabs / .seg) ─── */
+.btn {
+  font-family: var(--mono) !important;
+  font-weight: 800 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.04em !important;
+  border: var(--bw) solid var(--ink) !important;
+  border-radius: 999px !important;
+  box-shadow: var(--shadow-sm) !important;
+  transition: transform 0.08s ease !important;
+}
+
+.btn:active {
+  transform: translate(2px, 2px) !important;
+  box-shadow: 0 0 0 var(--ink) !important;
+}
+
+.btn.primary {
+  background: var(--mint) !important;
+  color: var(--ink) !important;
+}
+
+.btn.ghost {
+  background: var(--cream) !important;
+  color: var(--ink) !important;
+}
+
+.feat .btn {
+  background: var(--cream) !important;
+  color: var(--ink) !important;
+}
+
+.chip {
+  font-family: var(--mono) !important;
+  font-weight: 700 !important;
+  background: var(--cream) !important;
+  color: var(--ink) !important;
+  border: 2px solid var(--ink) !important;
+  border-radius: 999px !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+
+.chip[aria-pressed="true"] {
+  background: var(--sky) !important;
+  color: var(--ink) !important;
+}
+
+.tabs button {
+  font-family: var(--mono) !important;
+  font-weight: 800 !important;
+  text-transform: uppercase !important;
+  background: var(--cream) !important;
+  color: var(--ink) !important;
+  border: var(--bw) solid var(--ink) !important;
+  border-radius: 8px !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+
+.tabs button[aria-selected="true"] {
+  background: var(--red) !important;
+  color: #fff !important;
+}
+
+.seg {
+  border: 2px solid var(--ink) !important;
+  border-radius: 8px !important;
+  overflow: hidden !important;
+  background: var(--screen) !important;
+}
+
+.seg button {
+  font-family: var(--mono) !important;
+  font-weight: 700 !important;
+  font-size: 11px !important;
+  color: var(--text) !important;
+}
+
+.seg button[aria-pressed="true"] {
+  background: var(--mint) !important;
+  color: var(--ink) !important;
+  font-weight: 900 !important;
+}
+
+/* ─── İlerleme Çubukları ─── */
+.bar {
+  background: #061024 !important;
+  border: 2px solid var(--ink) !important;
+  border-radius: 6px !important;
+  overflow: hidden !important;
+}
+
+.bar > i {
+  background: repeating-linear-gradient(
+    90deg,
+    var(--red) 0 12px,
+    var(--amber) 12px 24px
+  ) !important;
+}
+
+/* ─── Haftalık Program Kartları (.day) ─── */
+.day {
+  background: var(--screen-2) !important;
+  border: var(--bw) solid var(--ink) !important;
+  border-radius: var(--r-md) !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+
+.day.today {
+  background: var(--screen-3) !important;
+  border: 3px solid var(--amber) !important;
+  box-shadow: 0 0 0 2px var(--ink), var(--shadow-hard) !important;
+}
+
+.day .it {
+  border: 1.5px solid var(--ink) !important;
+  border-radius: 6px !important;
+  background: rgba(10, 27, 56, 0.72) !important;
+}
+
+html[data-theme="light"] .day .it {
+  background: var(--cream) !important;
+}
+
+.day .it.ok {
+  border-left: 5px solid var(--mint) !important;
+}
+
+.day .it.miss {
+  border-left: 5px solid var(--red) !important;
+}
+
+.day .it.exam {
+  background: var(--amber) !important;
+  color: var(--ink) !important;
+}
+
+/* ─── Form Elemanları ─── */
+input, select, textarea {
+  font-family: var(--mono) !important;
+  background: var(--cream) !important;
+  color: var(--ink) !important;
+  border: 2px solid var(--ink) !important;
+  border-radius: 7px !important;
+  box-shadow: inset 2px 2px 0 rgba(0, 0, 0, 0.12) !important;
+}
+
+/* ─── Tablolar ve Grafikler ─── */
+.tbl th {
+  text-transform: uppercase !important;
+  color: var(--yellow) !important;
+  border-bottom: 2px solid var(--ink) !important;
+}
+
+html[data-theme="light"] .tbl th {
+  color: var(--red) !important;
+}
+
+.chart .grid-l {
+  stroke: var(--grid-strong) !important;
+}
+.chart .ln {
+  stroke: var(--sky) !important;
+  stroke-width: 3 !important;
+}
+.chart .ln2 {
+  stroke: var(--amber) !important;
+  stroke-dasharray: 6 4 !important;
+}
+.chart .pt {
+  fill: var(--red) !important;
+  stroke: var(--ink) !important;
+  stroke-width: 2 !important;
+}
+.chart .br {
+  fill: var(--mint) !important;
+  stroke: var(--ink) !important;
+  stroke-width: 1.5 !important;
+}
+
+/* ─── Alt Menü (Dock) — Turuncu / Turkuaz piksel cihaz kontrol çubuğu ─── */
+.dnav-bg path {
+  fill: var(--cream) !important;
+  stroke: var(--ink) !important;
+  stroke-width: 3px !important;
+}
+
+.dnav-items a {
+  color: var(--ink) !important;
+  font-family: var(--mono) !important;
+  font-weight: 800 !important;
+  text-transform: uppercase !important;
+}
+
+.dnav-ball {
+  background: var(--red) !important;
+  color: #fff !important;
+  border: 3px solid var(--ink) !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+
+/* ─── Arama Paleti ve Bildirim Balonu ─── */
+.pbox {
+  background: var(--screen-2) !important;
+  border: 3px solid var(--ink) !important;
+  box-shadow: 6px 6px 0 var(--ink) !important;
+}
+
+.snack {
+  font-family: var(--mono) !important;
+  font-weight: 800 !important;
+  background: var(--yellow) !important;
+  color: var(--ink) !important;
+  border: 3px solid var(--ink) !important;
+  border-radius: 10px !important;
+  box-shadow: var(--shadow-hard) !important;
+}
