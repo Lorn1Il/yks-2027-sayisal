@@ -732,7 +732,7 @@ document.addEventListener('click', e => {
   if (ds.etype) { ui.examType = ds.etype; rerender(); return; }
   if (ds.dellog) { if (confirm('Bu kayıt silinsin mi?')) { S.logs = S.logs.filter(l => l.id !== ds.dellog); save(); rerender(); } return; }
   if (ds.delexam) { if (confirm('Bu deneme silinsin mi?')) { S.exams = S.exams.filter(x => x.id !== ds.delexam); save(); rerender(); } return; }
-  if (ds.st) { setStatus(ds.st, +ds.v); save(); rerender(); return; }
+  if (ds.st) { setStatus(ds.st, +ds.v); if (canReplan()) { const T = today(); S.plan = buildPlan(T < PLAN.start ? PLAN.start : T, true); WHEN = null; } save(); rerender(); return; }
   const a = ds.act;
   if (a === 'ackmiss') { S.missAck = addDays(today(), -1); save(); rerender(); }
   if (a === 'replan') { replan(); rerender(); }
@@ -777,7 +777,7 @@ document.addEventListener('submit', e => {
     if (!isDate(l.date)) return snack('Geçerli bir tarih seç.');
     if (!l.min && !qn(l)) return snack('Süre ya da soru sayısı gir.');
     S.logs.push(l);
-    if (l.t && st(l.t) < 1) setStatus(l.t, 1);
+    if (l.t && st(l.t) < 1) { setStatus(l.t, 1); if (canReplan()) { const T = today(); S.plan = buildPlan(T < PLAN.start ? PLAN.start : T, true); WHEN = null; } }
     ui.prefillMin = '';
     save('Kayıt eklendi.'); rerender();
   }
